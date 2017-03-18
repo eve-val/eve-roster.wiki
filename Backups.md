@@ -13,6 +13,8 @@ Due to how GCE's "attached disks" work, restoration from a snapshot is relativel
   1. `gcloud compute disks create example-disk --source-snapshot=example-snapshot`
   2. `gcloud compute instances attach-disk example-instance --disk=example-disk`
 
-Note that you'll likely want to have the `pepperoni` instance stopped while you're doing this, as you'll be detaching one or more disks to replace them with restored versions.
+Note that you'll likely want to have the `pepperoni` instance stopped while you're doing this, as you'll be detaching one or more disks to replace them with restored versions. Attached disks are mounted into the file system based on the name of the disk, so as long as your newly attached disk has the same name, it should be mounted properly (or you can manually mount a disk with a different name in the same location) - here's an example `/etc/fstab` line:
+
+    /dev/disk/by-id/google-pepperoni-data   /mnt/data       ext4    rw,relatime,data=ordered        0 0
 
 If the disk that you need to restore is a **boot** disk rather than just an attached data disk, you may need to take a different path - essentially, creating a new VM based off of a snapshot of the boot disk image. You can do this pretty easily by going to the Cloud Console, clicking through to an individual snapshot's page, and using the "Create Instance" button.
