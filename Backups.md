@@ -1,4 +1,4 @@
-Implemented in [#108](https://github.com/7sempra/eve-roster/issues/108), the `pepperoni` instance is [snapshotted](https://cloud.google.com/compute/docs/disks/create-snapshots) once a day (currently at 0930 UTC to fall in a low-activity period). This is done via a cron job that invokes `/root/snapshots.sh`, a script which:
+Implemented in [#108](https://github.com/7sempra/eve-roster/issues/108), the `pepperoni` instance is [snapshotted](https://cloud.google.com/compute/docs/disks/create-snapshots) once a day (currently at 0930 UTC to fall in a low-activity period). This is done via a cron job (`root` crontab) that invokes `/root/snapshots.sh`, a script which:
 
  1. Creates a new daily snapshot for each of the two disks (`pepperoni` and `pepperoni-data`).
  2. Cleans up any snapshots older than 30 days.
