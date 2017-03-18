@@ -1,1 +1,3 @@
-Welcome to the eve-roster wiki!
+This is where we document ops info for the roster hosting.
+
+* [[Backups|backups]]
