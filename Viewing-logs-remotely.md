@@ -17,4 +17,9 @@ Assuming the site is running properly, logs can be viewed by clicking on the `Se
 
 ## Viewing log files in container
 
-TODO
+```
+sudo dokku enter roster
+cd ../roster/storage/logs
+```
+
+Change `roster` to `roster-staging` for the staging instance.
