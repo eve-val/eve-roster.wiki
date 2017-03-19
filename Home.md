@@ -4,3 +4,4 @@ This is where we document ops info for the roster hosting.
 * [[Pushing code updates|pushing-updates]]
 * [[Running scripts on the active dokku image|running-manual-scripts]]
 * [[Backups|backups]]
+* [[Viewing logs remotely]]
