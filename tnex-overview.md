@@ -1,5 +1,5 @@
 # Tnex Overview
-We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http://knexjs.org/). The Tnex library tries to be as typesafe as possible, but it has its limitations. The basic conceit of Tnex is that you define your database schema in code. Tnex then enforces that all of your DB operations are compatible with that schema.
+We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http://knexjs.org/). The basic conceit of Tnex is that you define your database schema in code (where each table is represented by a class). Tnex then enforces that all of your DB operations are compatible with that schema. This is similar to an ORM, but operates directly on tables rather than some "object" intermediary. In particular, it allows you to do standard SQL operations like joins between tables.
 
 ## Step 1: Define your schema
 
