@@ -7,17 +7,17 @@ The basic idea behind Tnex is that each table in your database is represented by
 
 Each table is represented by a Typescript class. A table declaration has three parts:
 ```typescript
-// Declare class: defines table schema
+// 1. Declare class: defines table schema
 export class Dog {
   dog_id = number();
   dog_name = string();
   dog_owner = nullable(number());
 }
 
-// Create instance: passed to tnex methods
+// 2. Create instance: passed to tnex methods
 export const dog = new Dog();
 
-// Register table: associates schema with table name
+// 3. Register table: associates schema with table name
 register('dog', dog);
 ```
 * Each class property defines a column in the table.
