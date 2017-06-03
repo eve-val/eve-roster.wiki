@@ -3,7 +3,7 @@ We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http:
 
 ## Step 1: Define your schema
 
-Each table in the DB is represented by three pieces: the class, the instance, and the registration.
+Each table is represented by a Typescript class. To document a new table, you add three new parts:
 ```typescript
 // class: defines schema
 export class Dog {
@@ -11,8 +11,10 @@ export class Dog {
   dog_name = string();
   dog_owner = nullable(number());
 }
+
 // instance: passed to tnex methods
 export const dog = new Dog();
+
 // registration: associates schema with table name
 register('dog', dog);
 ```
