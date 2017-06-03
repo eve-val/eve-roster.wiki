@@ -1,24 +1,26 @@
 # Tnex Overview
-We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http://knexjs.org/). The basic conceit of Tnex is that you define your database schema in code (where each table is represented by a class). Tnex then enforces that all of your DB operations are compatible with that schema. This is similar to an ORM, but operates directly on tables rather than some "object" intermediary. In particular, it allows you to do standard SQL operations like joins between tables.
+You interact with the database via `Tnex`, a typesafe wrapper around [Knex](http://knexjs.org/). Tnex supports most of the same functions as Knex, which a few differences to ensure type safety (detailed below).
 
-## Step 1: Define your schema
+The basic idea behind Tnex is that each table in your database is represented by a Typescript class. This class defines the table's schema. Tnex then enforces that all of your DB operations are compatible with that schema.
 
-Each table is represented by a Typescript class. To document a new table, you add three new parts:
+## Step 1: Define your table schema
+
+Each table is represented by a Typescript class. A table declaration has three parts:
 ```typescript
-// class: defines schema
+// Declare class: defines table schema
 export class Dog {
   dog_id = number();
   dog_name = string();
   dog_owner = nullable(number());
 }
 
-// instance: passed to tnex methods
+// Create instance: passed to tnex methods
 export const dog = new Dog();
 
-// registration: associates schema with table name
+// Register table: associates schema with table name
 register('dog', dog);
 ```
-* The class defines the table's schema. Each class property defines a column in the table.
+* Each class property defines a column in the table.
 * Each property must be prefixed with the same _table prefix_. You can choose whatever prefix you want, as long as it's globally unique.
 * **The prefixes should only appear in your class definitions**; they shouldn't be part of your actual column names.
 * Note the use of the `nullable()` function to define a nullable column.
