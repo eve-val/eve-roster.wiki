@@ -3,7 +3,7 @@ We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http:
 
 The basic idea behind Tnex is that each table in your database is represented by a Typescript class. This class defines the table's schema. Tnex then enforces that all of your DB operations are compatible with that schema.
 
-## Step 1: Define your table schema
+## Step 1: Define your table's schema
 
 Each table is represented by a Typescript class. A table declaration has three parts:
 ```typescript
