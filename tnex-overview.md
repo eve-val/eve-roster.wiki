@@ -5,9 +5,8 @@ The basic idea behind Tnex is that each table in your database is represented by
 
 ## Step 1: Define your table's schema
 
-For each table in your database, create a class that matches the table's schema. 
+For each table in your database, create a class that matches the table's schema, then _register_ it with a `TableRegistry`.
 
-Each table is represented by a Typescript class. A table declaration has three parts:
 ```typescript
 // tables.ts
 const tables = new TableRegistry();
