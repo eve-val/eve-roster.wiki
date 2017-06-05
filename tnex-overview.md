@@ -15,7 +15,7 @@ const tables = new TableRegistry();
 export class Dog {
   // All class properties must prefixed with the same table nickname.
 
-  dog_id = number();      // Declare a column named "id" with a number type
+  dog_id = number();      // A column named "id" with a number type
   dog_name = string();
   dog_owner = nullable(number());
 }
