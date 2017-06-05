@@ -14,7 +14,6 @@ const tables = new TableRegistry();
 // 1. Declare class that matches table's schema
 export class Dog {
   // All class properties must prefixed with the same table nickname.
- // (In this case it's "dog_", which matches our table name, but it can be anything)
 
   dog_id = number();      // Declare a column named "id" with a number type
   dog_name = string();
