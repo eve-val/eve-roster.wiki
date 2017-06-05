@@ -1,21 +1,22 @@
 # Tnex Overview
-We interact with the database via `Tnex`, a typesafe wrapper around [Knex](http://knexjs.org/). Tnex supports most of the same functions as Knex, which a few differences to ensure type safety (detailed below).
-
-The basic idea behind Tnex is that each table in your database is represented by a Typescript class. This class defines the table's schema. Tnex then enforces that all of your DB operations are compatible with that schema.
+We interact with the database via `Tnex`, a typesafe(ish) wrapper around [Knex](http://knexjs.org/). Tnex's API is very similar to Knex's, with a few differences to ensure type safety (detailed below).
 
 ## Step 1: Define your table's schema
 
-For each table in your database, create a class that matches the table's schema, then _register_ it with a `TableRegistry`.
+In order to use Tnex, we must tell it what our table schemas are. For each table in your database, create a class that enumerates that table's columns, then register it with a `TableRegistry`.
 
 ```typescript
+// tables.ts
 import { number, string, nullable, TableRegistry } from './tnex';
 
-// tables.ts
 const tables = new TableRegistry();
 
 // 1. Declare class that matches table's schema
 export class Dog {
-  dog_id = number();      // Column named "id" with a number type
+  // All class properties must prefixed with the same table nickname.
+ // (In this case it's "dog_", which matches our table name, but it can be anything)
+
+  dog_id = number();      // Declare a column named "id" with a number type
   dog_name = string();
   dog_owner = nullable(number());
 }
