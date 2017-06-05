@@ -9,7 +9,7 @@ Each table is represented by a Typescript class. A table declaration has three p
 ```typescript
 // tables.ts
 
-// 1. Declare class. Defines table schema.
+// 1. Declare class. Defines table's schema.
 export class Dog {
   dog_id = number();      // Column named "id" with a number type
   dog_name = string();
