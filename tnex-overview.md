@@ -8,6 +8,8 @@ The basic idea behind Tnex is that each table in your database is represented by
 For each table in your database, create a class that matches the table's schema, then _register_ it with a `TableRegistry`.
 
 ```typescript
+import { number, string, nullable, TableRegistry } from './tnex';
+
 // tables.ts
 const tables = new TableRegistry();
 
