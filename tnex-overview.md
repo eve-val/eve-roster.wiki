@@ -53,7 +53,7 @@ Notes:
 
 ## Joins
 
-Tnex supports _left_ and _inner_ joins. The join functions take a table plus a join condition of the form `'new_column', '=', 'existing_column'`.
+Tnex supports _left_ and _inner_ joins. The join functions take a table plus a join condition of the form `'new_column', comparison, 'existing_column'`.
 
 ```typescript
 return db
@@ -78,16 +78,16 @@ import { DEFAULT } from './tnex';
 
 return db
     .insert(dog, {
-      id: DEFAULT,
-      name: 'Woofy',
-      owner: 547,
+      dog_id: DEFAULT,
+      dog_name: 'Woofy',
+      dog_owner: 547,
     });
 
 return db
     .insertAll(dog, [
-        { id: DEFAULT, name: 'Woofy', owner: 547, },
-        { id: DEFAULT, name: 'Boofy', owner: 17, },
-        { id: DEFAULT, name: 'Snufflekins', owner: 73 },
+        { dog_id: DEFAULT, dog_name: 'Woofy', dog_owner: 547, },
+        { dog_id: DEFAULT, dog_name: 'Boofy', dog_owner: 17, },
+        { dog_id: DEFAULT, dog_name: 'Snufflekins', dog_owner: 73 },
     ]);
 ```
 * If you want to use a column's default value, pass the special DEFAULT object as its value. Be careful: if you try to use this on a column that doesn't have a default value, SQL will throw an error.
@@ -114,9 +114,9 @@ import { dog } from './tables';
 
 return db
     .upsert(dog, {
-      id: DEFAULT,
-      name: 'Woofy',
-      owner: 547,
+      dog_id: DEFAULT,
+      dog_name: 'Woofy',
+      dog_owner: 547,
     }, 'dog_id');
 ```
 
