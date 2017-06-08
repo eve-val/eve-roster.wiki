@@ -44,10 +44,11 @@ function getOwnedDogs(db: Tnex, owner: number) {
 }
 ```
 Notes:
+* We use our table instance (`dog`) to specify what table we want to query.
 * We use the `columns()` function to specify which columns we want to select.
-* Note the use of `val()` when referencing a value (as opposed to a column name).
 * We have to call `run()` when we've completed our call chain (or we won't get a Promise back).
-* Typescript will automatically infer the return type for us, so we usually don't need to specify one. However, it can sometimes be convenient to declare a specific type that can be referenced elsewhere.
+* Note the use of `val()` when referencing a value (as opposed to a column name).
+* Typescript will automatically infer the return type for us, so we usually don't need to specify one. However, it can sometimes be convenient to declare an explicit type that can be referenced elsewhere.
 * The inferred return type of this function is `Promise<Pick<Dog, 'dog_id'|'dog_name'>>`. The `Promise<>` part should be familiar. `Pick<T, K>` means "given an interface T, return a subset of it that includes just the keys K". So `Pick<Dog, 'dog_id'|'dog_name'>` is equivalent to `{ dog_id: number, dog_name: string }`.
 
 ## Inserts
