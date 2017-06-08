@@ -51,6 +51,21 @@ Notes:
 * Typescript will automatically infer the return type for us, so we usually don't need to specify one. However, it can sometimes be convenient to declare an explicit type that can be referenced elsewhere.
 * The inferred return type of this function is `Promise<Pick<Dog, 'dog_id'|'dog_name'>>`. The `Promise<>` part should be familiar. `Pick<T, K>` means "given an interface T, return a subset of it that includes just the keys K". So `Pick<Dog, 'dog_id'|'dog_name'>` is equivalent to `{ dog_id: number, dog_name: string }`.
 
+## Joins
+
+Tnex supports _left_ and _inner_ joins. The join functions take a table plus a join condition of the form `'new_column', '=', 'existing_column'`.
+
+```typescript
+return db
+    .select(dog)
+    .join(owner, 'owner_id', '=', 'dog_owner')
+    .columns(
+        'dog_name',
+        'owner_name',
+        )
+    .run();
+```
+
 ## Inserts
 
 There are three insert methods: `insert()` (single row), `insertAll` (multiple rows), and `batchInsert()` (hundreds of rows).
@@ -103,21 +118,6 @@ return db
       name: 'Woofy',
       owner: 547,
     }, 'dog_id');
-```
-
-## Joins
-
-Tnex supports _left_ and _inner_ joins. The join functions take a table plus a join condition of the form `'new_column', '=', 'existing_column'`.
-
-```typescript
-return db
-    .select(dog)
-    .join(owner, 'owner_id', '=', 'dog_owner')
-    .columns(
-        'dog_name',
-        'owner_name',
-        )
-    .run();
 ```
 
 ## Subselect joins
