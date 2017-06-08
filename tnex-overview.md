@@ -6,7 +6,6 @@ We interact with the database via `Tnex`, a typesafe(ish) wrapper around [Knex](
 In order to use Tnex, we must tell it what our table schemas are. For each table in your database, create a class that enumerates that table's columns, then register it with a `TableRegistry`.
 
 ```typescript
-// tables.ts
 import { number, string, nullable, TableRegistry } from './tnex';
 
 const tables = new TableRegistry();
