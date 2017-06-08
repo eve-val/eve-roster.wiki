@@ -20,7 +20,7 @@ export class Dog {
 // Second, create an instance of your table and register it.
 export const dog = tables.register(new Dog());
 ```
-* Each class property defines a column in the table.
+* Every column in your table is a property of your class.
 * Each property must be prefixed with the same _table prefix_. You can choose whatever prefix you want, as long as it's globally unique among your table classes.
 * **The prefixes should only appear in your class definitions**; they shouldn't be part of your actual column names.
 * Note the use of the `nullable()` function to define a nullable column.
