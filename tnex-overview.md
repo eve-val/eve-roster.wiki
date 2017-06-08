@@ -1,7 +1,7 @@
 # Tnex Overview
 We interact with the database via `Tnex`, a typesafe(ish) wrapper around [Knex](http://knexjs.org/). Tnex's API is very similar to Knex's, with a few differences to ensure type safety (detailed below).
 
-## Step 1: Define your table's schema
+## Preamble: Define your table's schema
 
 In order to use Tnex, we must tell it what our table schemas are. For each table in your database, create a class that enumerates that table's columns, then register it with a `TableRegistry`.
 
@@ -10,24 +10,23 @@ import { number, string, nullable, TableRegistry } from './tnex';
 
 const tables = new TableRegistry();
 
-// 1. Declare class that matches table's schema
+// First, declare class that matches table's schema
 export class Dog {
-  // All class properties must prefixed with the same table nickname.
-
-  dog_id = number();      // A column named "id" with a number type
+  dog_id = number();
   dog_name = string();
   dog_owner = nullable(number());
 }
 
-// 2. Create an instance of your table and register it.
-export const dog = tables.register(new Dog(), 'dog' /* name of table in the DB */);
+// Second, create an instance of your table and register it.
+export const dog = tables.register(new Dog());
 ```
 * Each class property defines a column in the table.
 * Each property must be prefixed with the same _table prefix_. You can choose whatever prefix you want, as long as it's globally unique among your table classes.
 * **The prefixes should only appear in your class definitions**; they shouldn't be part of your actual column names.
 * Note the use of the `nullable()` function to define a nullable column.
+* By default, the name of the database table will be inferred from the name of your class (by lower-casing its first letter). If you want to specify a different table name, add it as a second parameter to `tables.register(tableInstance, tableName)`.
 
-## Step 2: Use your schema when interacting with Tnex
+## Selects
 
 ```typescript
 import { dog } from './tables';
@@ -48,8 +47,62 @@ Notes:
 * We use the `columns()` function to specify which columns we want to select.
 * Note the use of `val()` when referencing a value (as opposed to a column name).
 * We have to call `run()` when we've completed our call chain (or we won't get a Promise back).
-* Typescript will automatically infer the return type for us, so we usually don't need to specify one. It can sometimes be convenient to declare a specific type that can be referenced elsewhere.
+* Typescript will automatically infer the return type for us, so we usually don't need to specify one. However, it can sometimes be convenient to declare a specific type that can be referenced elsewhere.
 * The inferred return type of this function is `Promise<Pick<Dog, 'dog_id'|'dog_name'>>`. The `Promise<>` part should be familiar. `Pick<T, K>` means "given an interface T, return a subset of it that includes just the keys K". So `Pick<Dog, 'dog_id'|'dog_name'>` is equivalent to `{ dog_id: number, dog_name: string }`.
+
+## Inserts
+
+There are three insert methods: `insert()` (single row), `insertAll` (multiple rows), and `batchInsert()` (hundreds of rows).
+
+Unlike pretty much any other tnex query, you do not need to call `run()` after an insert call.
+
+```typescript
+import { dog } from './tables';
+import { DEFAULT } from './tnex';
+
+return db
+    .insert(dog, {
+      id: DEFAULT,
+      name: 'Woofy',
+      owner: 547,
+    });
+
+return db
+    .insertAll(dog, [
+        { id: DEFAULT, name: 'Woofy', owner: 547, },
+        { id: DEFAULT, name: 'Boofy', owner: 17, },
+        { id: DEFAULT, name: 'Snufflekins', owner: 73 },
+    ]);
+```
+* If you want to use a column's default value, pass the special DEFAULT object as its value. Be careful: if you try to use this on a column that doesn't have a default value, SQL will throw an error.
+* Returns a promise to a number or array of numbers (`insert()` vs. `insertAll()`). The number is the ID of the created row.
+
+## Update
+
+```typescript
+import { dog } from './tables';
+
+return db
+    .update(dog, { owner: 547, })
+    .where('dog_id', '=', 12)
+    .run();
+```
+* Returns a promise to the number of updated rows.
+
+## Upsert
+
+Like `insert()`, except that you must specify a third parameter: the name of the id column in your table.
+
+```typescript
+import { dog } from './tables';
+
+return db
+    .upsert(dog, {
+      id: DEFAULT,
+      name: 'Woofy',
+      owner: 547,
+    }, 'dog_id');
+```
 
 ## Joins
 
