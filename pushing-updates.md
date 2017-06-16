@@ -13,4 +13,5 @@ git remote add prod dokku@pepperoni.of-sound-mind.com:roster
 
 ## Pushing
 
-`git push staging` or `git push prod`
+1. Sync the `master` branch
+2. `git push staging` or `git push prod`
