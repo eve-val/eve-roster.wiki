@@ -23,7 +23,7 @@ class Job {
 ```
 
 ## Inferred types
-Type annotations are usually not required for variables that are initialized with a value, or for function return types. The compiler will infer the appropriate type:
+Type annotations are usually not required for the return types of functions or for variables that are initialized with a value. The compiler will infer the appropriate type:
 
 ```typescript
 let activeJob = new Job(); // activeJob has type `Job`
@@ -38,5 +38,59 @@ class Job {
 }
 ```
 
+## Modules
 
-Type annotations are required for function parameters and class members without default initializers, but the compiler can usually infer the type of variables that are declared with 
+Typescript uses the (relatively new) [ES6 module system](https://www.typescriptlang.org/docs/handbook/modules.html). It also has a separate, older, concept of "namespaces", which you should ignore.
+
+To allow other modules to use something in your module, use the `export` keyword:
+
+```typescript
+export const BOUNCE_DURATION = 250;
+
+export function bounceBall(ball: Ball) {
+  // ...
+}
+
+export class Ball {
+  // ...
+}
+```
+
+To use code from another module, use the `import` keyword. There are two forms:
+
+```typescript
+import { BOUNCE_DURATION, bounceBall } from './ball';
+import * as ball from './ball';
+
+console.log(BOUNCE_DURATION);
+
+let myBall = new ball.Ball();
+```
+
+There is a third syntax for `export default` / `import Ball from './ball'`, but its usage is discouraged in our codebase.
+
+## Importing NPM modules
+
+NPM modules are written using Node's module syntax, and so need to be imported using the special `import foo = require()` syntax:
+
+```typescript
+import express = require('express');
+// vs
+import { Ball } from './ball';
+```
+
+## Getting typings for NPM modules
+
+In order to use NPM modules in Typescript, you need to install the typing definitions for that module. Look up the module you want to use in [TypeSearch](https://microsoft.github.io/TypeSearch/) and then `npm install` the path it gives you. These type definitions are usually written by third parties and so can be fallible.
+
+If a typing doesn't exist for your NPM module, you'll need to use Node-style imports:
+
+```typescript
+const myModule = require('myModule');
+```
+
+Unfortunately, this means that any code that interacts with this module won't benefit from type-checking.
+
+## Strict null checks & no implicit any
+
+https://www.typescriptlang.org/docs/handbook/compiler-options.html
