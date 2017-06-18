@@ -1,6 +1,8 @@
 # Typescript overview
 
-Typescript is, essentially, Javascript plus type annotations. It's a strict superset of Javascript syntax, and in general tries to stick as close to the original as possible. Typescript code is compiled into Javascript, which is then executed by the Node runtime.
+Typescript is, essentially, Javascript plus type annotations. These types are checked at compile time, when Typescript code is compiled down to vanilla Javascript. This Javascript is then executed (in Node, the browser, etc).
+
+In addition to adding static type checking, Typescript uses a different syntax for modules, extends the syntax for declaring classes, and adds a few other minor tweaks.
 
 ## Type annotations
 Type annotations tell the compiler what the type of your variables. They look like this:
@@ -10,8 +12,8 @@ let activeJob: Job = new Job();
 ```
 and like this:
 ```typescript
-function negate(value: number): number {
-  return -value;
+function fancify(value: number): string {   // Takes a number, returns a string
+  return '#' + value + '#';
 }
 ```
 and like this:
@@ -88,6 +90,59 @@ const myModule = require('myModule');
 
 Unfortunately, this means that any code that interacts with this module won't benefit from type-checking.
 
-## Strict null checks & no implicit any
+## Strict null checks
 
-https://www.typescriptlang.org/docs/handbook/compiler-options.html
+Variables have to be explicitly marked as nullable or undefinable if it's possible for them to hold one of those values:
+
+```typescript
+let count: number = 3;
+
+count = null;      // Error: count doesn't have the 'null' type
+count = undefined; // Error: count doesn't have the 'undefined' type
+
+
+let nullableCount: number | null;
+
+nullableCount = 3;
+nullableCount = null; // Okay
+```
+
+If you try to access a possibly null value, the compiler will yell at you unless you wrap it in a null check:
+
+```typescript
+function printNum(value: number | null) {
+  console.log(value.toString()); // ERROR: value might be null
+
+  if (value != null) {
+    console.log(value.toString()); // Okay
+  }
+}
+```
+
+## Null vs. undefined
+
+In Typescript, `null` and `undefined` have different, incompatible types. This incompatibility can be annoying at times, such as when you have an undefinable value but the function you want to use only takes a nullable value.
+
+There are a few options for dealing with this complexity:
+* Always use just one of the empty types within a file (or group of dependent files). Picking which one can be tricky though. Tnex uses `null` for empty columns; optional parameters in functions are usually `undefined`; etc.
+* Use the `nil` type instead, which is defined in `util/simpleTypes.ts`. This is an alias for `null | undefined`. If you use it everywhere, things will generally work out.
+
+## Optional parameters
+
+Optional parameters are generally discouraged, as they complicate the `null` vs. `undefined` issue above.
+
+When you mark a function parameter or class member as "optional" via the `?` operator, it gains the `undefined` type:
+
+```typescript
+function doThing(foo?: number) { // foo's type is number | undefined
+  // ...
+}
+```
+
+You can achieve the same result with `null`, but it's a more verbose option:
+
+```typescript
+function doThing(foo: number | null = null) {
+  // ...
+}
+```
