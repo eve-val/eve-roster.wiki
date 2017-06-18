@@ -40,9 +40,11 @@ class Job {
 
 ## Modules
 
-Typescript uses the (relatively new) [ES6 module system](https://www.typescriptlang.org/docs/handbook/modules.html). It also has a separate, older, concept of "namespaces", which you should ignore.
+Typescript uses a different module system ([ES6 modules](https://www.typescriptlang.org/docs/handbook/modules.html)) than the one that Node uses (`require()`, `module.exports`, etc.).
 
-To allow other modules to use something in your module, use the `export` keyword:
+### Exporting from a module
+
+Instead of setting `module.exports`, use the `export` keyword in front of any declaration you want to be accessible by other modules:
 
 ```typescript
 export const BOUNCE_DURATION = 250;
@@ -56,32 +58,27 @@ export class Ball {
 }
 ```
 
-To use code from another module, use the `import` keyword. There are two forms:
+There's special syntax for the "default" export (`export default <foo>`), which is intended for modules that only export a single thing, but it's use is not recommended. Just use `export`, even if you're only exporting one thing.
+
+### Importing other modules
+
+There are 4 different syntaxes for importing from other modules:
 
 ```typescript
-import { BOUNCE_DURATION, bounceBall } from './ball';
+// Importing from another Typescript module (two options)
+import { bounceBall, Ball } from './ball';
 import * as ball from './ball';
 
-console.log(BOUNCE_DURATION);
-
-let myBall = new ball.Ball();
-```
-
-There is a third syntax for `export default` / `import Ball from './ball'`, but its usage is discouraged in our codebase.
-
-## Importing NPM modules
-
-NPM modules are written using Node's module syntax, and so need to be imported using the special `import foo = require()` syntax:
-
-```typescript
+// Import an NPM module that has a typings definition
 import express = require('express');
-// vs
-import { Ball } from './ball';
+
+// Import an NPM module that doesn't have a typings definition
+const uncheckedModule = require('uncheckedModule');
 ```
 
-## Getting typings for NPM modules
+## Typings for NPM modules
 
-In order to use NPM modules in Typescript, you need to install the typing definitions for that module. Look up the module you want to use in [TypeSearch](https://microsoft.github.io/TypeSearch/) and then `npm install` the path it gives you. These type definitions are usually written by third parties and so can be fallible.
+In order to use NPM modules in Typescript, you need to install the typing definitions for that module. It tells the compiler what the module's public interface is. Look up the module you want to use in [TypeSearch](https://microsoft.github.io/TypeSearch/) and then `npm install` the path it gives you. Note that these type definitions are usually written by third parties and so can be fallible.
 
 If a typing doesn't exist for your NPM module, you'll need to use Node-style imports:
 
