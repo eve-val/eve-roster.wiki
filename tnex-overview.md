@@ -3,7 +3,7 @@ We interact with the database via `Tnex`, a typesafe(ish) wrapper around [Knex](
 
 ## Preamble: Define your table's schema
 
-In order to use Tnex, we must tell it what our table schemas are. For each table in your database, create a class that enumerates that table's columns, then register it with a `TableRegistry`.
+In order to use Tnex, we must tell it what our table schemas are. For each table in the database, create a class that enumerates that table's columns, then register it with a `TableRegistry`.
 
 ```typescript
 import { number, string, nullable, TableRegistry } from './tnex';
