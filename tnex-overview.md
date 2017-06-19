@@ -12,6 +12,7 @@ const tables = new TableRegistry();
 
 // First, declare class that matches table's schema
 export class Dog {
+  // Column names should begin with a table prefix ("dog_" here)
   dog_id = number();
   dog_name = string();
   dog_owner = nullable(number());
@@ -74,23 +75,23 @@ Unlike pretty much any other tnex query, you do not need to call `run()` after a
 
 ```typescript
 import { dog } from './tables';
-import { DEFAULT } from './tnex';
+import { DEFAULT_NUM } from './tnex';
 
 return db
     .insert(dog, {
-      dog_id: DEFAULT,
+      dog_id: DEFAULT_NUM,
       dog_name: 'Woofy',
       dog_owner: 547,
     });
 
 return db
     .insertAll(dog, [
-        { dog_id: DEFAULT, dog_name: 'Woofy', dog_owner: 547, },
-        { dog_id: DEFAULT, dog_name: 'Boofy', dog_owner: 17, },
-        { dog_id: DEFAULT, dog_name: 'Snufflekins', dog_owner: 73 },
+        { dog_id: DEFAULT_NUM, dog_name: 'Woofy', dog_owner: 547, },
+        { dog_id: DEFAULT_NUM, dog_name: 'Boofy', dog_owner: 17, },
+        { dog_id: DEFAULT_NUM, dog_name: 'Snufflekins', dog_owner: 73 },
     ]);
 ```
-* If you want to use a column's default value, pass the special DEFAULT object as its value. Be careful: if you try to use this on a column that doesn't have a default value, SQL will throw an error.
+* If you want to use a column's default value, pass one of the special DEFAULT_XXX values. Be careful: if you try to use this on a column that doesn't have a default value, SQL will throw an error.
 * Returns a promise to a number or array of numbers (`insert()` vs. `insertAll()`). The number is the ID of the created row.
 
 ## Update
@@ -114,7 +115,7 @@ import { dog } from './tables';
 
 return db
     .upsert(dog, {
-      dog_id: DEFAULT,
+      dog_id: DEFAULT_NUM,
       dog_name: 'Woofy',
       dog_owner: 547,
     }, 'dog_id');
