@@ -129,7 +129,7 @@ There are a few options for dealing with this complexity:
 
 ## Optional parameters
 
-Optional parameters are generally discouraged, as they complicate the `null` vs. `undefined` issue above.
+Optional parameters are generally discouraged, as they complicate the `null` vs. `undefined` issue above. If you must use them, you've got two options:
 
 When you mark a function parameter or class member as "optional" via the `?` operator, it gains the `undefined` type:
 
@@ -139,7 +139,7 @@ function doThing(foo?: number) { // foo's type is number | undefined
 }
 ```
 
-You can achieve the same result with `null`, but it's a more verbose option:
+You can achieve the same result with `null` using a default value, but it's a more verbose option:
 
 ```typescript
 function doThing(foo: number | null = null) {
