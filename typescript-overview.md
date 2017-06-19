@@ -1,6 +1,6 @@
 # Typescript overview
 
-Typescript is, essentially, Javascript plus type annotations. These types are checked at compile time, when Typescript code is compiled down to vanilla Javascript. This Javascript is then executed (in Node, the browser, etc).
+Typescript is, essentially, Javascript plus type annotations. These types are checked at compile time, when Typescript code is compiled down to vanilla Javascript. This Javascript is then executed in Node, the browser, etc.
 
 In addition to adding static type checking, Typescript uses a different syntax for modules, extends the syntax for declaring classes, and adds a few other minor tweaks.
 
@@ -124,7 +124,7 @@ function printNum(value: number | null) {
 In Typescript, `null` and `undefined` have different, incompatible types. This incompatibility can be annoying at times, such as when you have an undefinable value but the function you want to use only takes a nullable value.
 
 There are a few options for dealing with this complexity:
-* Always use just one of the empty types within a file (or group of dependent files). Picking which one can be tricky though. Tnex uses `null` for empty columns; optional parameters in functions are usually `undefined`; etc.
+* Within a file (or group of dependent files) only use either `null` or `undefined`, but never a mixture of both. Our current code tries to do this (it uses `undefined`). This can be tricky, though! Tnex uses `null` for empty columns. At the same time, the most convenient way to specify optional parameters to functions uses `undefined`.
 * Use the `nil` type instead, which is defined in `util/simpleTypes.ts`. This is an alias for `null | undefined`. If you use it everywhere, things will generally work out.
 
 ## Optional parameters
