@@ -1,3 +1,5 @@
+Follow these instructions if you want to start developing the roster.
+
 ## 1. Install dependencies and toolchain
 
 1. Install the "current" version of [Node.js](https://nodejs.org/en/).
