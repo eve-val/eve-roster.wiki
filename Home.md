@@ -2,6 +2,7 @@ This is where we document ops info for the roster hosting.
 
 ## Development
 * [[Getting started|development-setup]]
+* [[Sqlite to Postgres migration instructions|sqlite-to-postgres-migration]]
 * [[Typescript overview|typescript-overview]]
 * [[Interacting with the database|tnex-overview]]
 
