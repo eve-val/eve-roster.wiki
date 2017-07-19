@@ -12,7 +12,7 @@ If you installed the Postgres app, start it up, then select "Postgres 9.6" and c
 
 ### Windows
 
-Install the [Windows version of Postgres](https://www.postgresql.org/download/windows/).
+Use the [Windows installer](https://www.postgresql.org/download/windows/).
 
 ## 2. Create an `eve_roster` database
 
