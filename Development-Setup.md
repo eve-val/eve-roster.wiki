@@ -9,7 +9,7 @@
 
 ## 2. Install Postgres
 
-Follow the [[Postgres installation instructions|postgres-installation]].
+Follow the [[Postgres installation instructions|postgres-setup]].
 
 ## 3. Set up your environment variables
 
