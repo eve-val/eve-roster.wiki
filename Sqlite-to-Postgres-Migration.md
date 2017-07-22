@@ -1,5 +1,5 @@
 1. Pull down the latest changes
-2. [[Install & configure Postgres|Postgres-setup]]
+2. [[Install & prepare Postgres|Postgres-setup]]
 3. Open your `.env` file, add the following line:  
 `DATABASE_URL=postgres://<username>@localhost:<port>/eve_roster`  
 Replace `<username>` with your username on the development machine, `<port>` with the Postgres port, probably `5432`.
