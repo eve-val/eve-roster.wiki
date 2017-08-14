@@ -3,6 +3,6 @@ Note: grabbing a heap dump generally requires additional free memory equal to th
 1. Find the PID of the process (note that there are generally two `node` processes running, one of `roster` and `roster-staging`; I typically use `htop` to find the one that's actively using the CPU when I make requests).
 2. `sudo kill -USR2 <pid>` will trigger a heap dump to be written to the `/app` directory of the container.
 3. `sudo dokku enter roster` (or `roster-staging` as appropriate).
-4. `mv heapdump-* ../roster/storage/` to move the heapdump file to where it's more easily accessible outside the container.
+4. `mv heapdump-* ../roster/storage/` (or `../roster-staging/storage/`) to move the heapdump file to where it's more easily accessible outside the container.
 5. `exit` the container shell.
 6. Grab the heapdump file from `/var/lib/dokku/data/storage/roster/` and use as desired.
