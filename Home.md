@@ -12,3 +12,4 @@ This is where we document ops info for the roster hosting.
 * [[Running scripts on the active dokku image|running-manual-scripts]]
 * [[Backups|backups]]
 * [[Viewing logs remotely]]
+* [[Grabbing a heap dump]]
