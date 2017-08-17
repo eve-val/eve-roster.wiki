@@ -6,7 +6,7 @@ Follow these instructions if you want to start developing the roster.
 2. Install [node-foreman](https://github.com/strongloop/node-foreman):  
 `npm install -g foreman`
 3. Install NPM packages:  
-`$ cd <this dir>`  
+`$ cd <project root>`  
 `$ npm install`
 
 ## 2. Install Postgres
