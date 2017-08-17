@@ -21,13 +21,19 @@ Use the [Windows installer](https://www.postgresql.org/download/windows/).
 Either this:
 
 ```
-$ createdb eve_roster
+$ sudo -u postgres createdb eve_roster
 ```
 
 or this:
 
 ```
-psql -c "CREATE DATABASE eve_roster;"
+sudo -u postgres psql -c "CREATE DATABASE eve_roster;"
+```
+
+Then, set a password for the "postgres" postgres user (as opposed to the "postgres" unix user):
+
+```
+sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'secret';"
 ```
 
 ### Mac
