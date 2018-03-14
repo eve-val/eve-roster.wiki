@@ -1,10 +1,12 @@
-# Enabling/disabling the tool
+# SRP Tool
+
+## Enabling/disabling the tool
 
 Navigate to `Admin > Setup > SRP`, click the checkbox, and select the date from which to start tracking SRP. Losses will appear in the tool the next time the SRP task runs; you can run it immediately by going to `Admin > Tasks > Sync corp killmails`.
 
 You can change the start date at any time. This won't have any effect on losses that are already approved, rejected, or paid, but will mark any 'pending' losses that are outside the window as 'outside jurisdiction'. This process can be reversed by readjusting the start date.
 
-# Workflow
+## Workflow
 
 1. Go to `SRP` > `Approve`. Approve/reject any pending losses. The tool may suggest specific payouts for supported hulls. See [["Rejection reasons"|srp-ineligibility-reasons]] below for an explanation of the different kinds of rejection.
 
@@ -18,6 +20,6 @@ You can change the start date at any time. This won't have any effect on losses 
 
 6. Repeat for any other pending payments.
 
-# Autotriage
+## Autotriage
 
 TODO
