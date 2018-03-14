@@ -1,5 +1,7 @@
 # SRP Ineligibility
 
+These are the following reasons that a loss might be marked as ineligible:
+
 * **Not covered** -- This ship is never covered by SRP.
 * **Invalid fit** -- This ship did not have an appropriate fit (not doctrine, not sufficiently tanked, etc.)
 * **Invalid engagement** -- Something about the nature of this combat is not covered by SRP (you got ganked while PvEing, it was a special op, etc.).
