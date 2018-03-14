@@ -1,5 +1,3 @@
-The SRP tool 
-
 # Enabling/disabling the tool
 
 Navigate to `Admin > Setup > SRP`, click the checkbox, and select the date from which to start tracking SRP. Losses will appear in the tool the next time the SRP task runs; you can run it immediately by going to `Admin > Tasks > Sync corp killmails`.
