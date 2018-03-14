@@ -22,4 +22,4 @@ You can change the start date at any time. This won't have any effect on losses 
 
 ## Autotriage
 
-The SRP system has a rules engine that can be programmed to automate some part of the triage process. It can auto-reject or auto-approve certain losses or simply suggest options to a human verifier. See the [[comments in TriageRule|https://github.com/7sempra/eve-roster/blob/master/src/srp/triage/TriageRule.ts]] for the API and the default rule implementation for more.
+The SRP system has a rules engine that can be programmed to automate some part of the triage process. It can auto-reject or auto-approve certain losses or simply suggest options to a human verifier. See the [[comments in TriageRule|https://github.com/7sempra/eve-roster/blob/master/src/srp/triage/TriageRule.ts]] for the API and the [[default rule implementation|https://github.com/7sempra/eve-roster/blob/master/src/srp/triage/rules.ts]] for more info.
