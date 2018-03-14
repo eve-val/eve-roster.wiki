@@ -14,4 +14,4 @@ These are the following reasons that a loss might be marked as ineligible:
 
 The following reasons can only be applied by the system
 * **Outside jurisdiction** - This loss occurred before this tool took responsibility for tracking SRP.
-* **No recipient** - This loss didn't have a pilot (this is primarily for structure losses).
+* **No recipient** - This loss didn't have a pilot (e.g. structure losses).
