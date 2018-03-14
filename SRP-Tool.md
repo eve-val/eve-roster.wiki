@@ -8,7 +8,7 @@ You can change the start date at any time. This won't have any effect on losses 
 
 # Workflow
 
-1. Go to `SRP` > `Approve`. Approve/reject any pending losses. The tool may suggest specific payouts for supported hulls. See "Rejection reasons" below for an explanation of the different kinds of rejection.
+1. Go to `SRP` > `Approve`. Approve/reject any pending losses. The tool may suggest specific payouts for supported hulls. See [["Rejection reasons"|srp-ineligibility-reasons]] below for an explanation of the different kinds of rejection.
 
 2. Once all pending losses have been approved/rejected, go to `SRP` > `Pay`. The system combines payments for alts and mains into a single entry, so you'll save time if you fully complete step 1.
 
@@ -19,10 +19,6 @@ You can change the start date at any time. This won't have any effect on losses 
 5. Pay the recipient, then click `Paid` once you're done.
 
 6. Repeat for any other pending payments.
-
-# Rejection reasons
-
-TODO
 
 # Autotriage
 
