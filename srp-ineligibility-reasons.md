@@ -9,7 +9,7 @@ These are the following reasons that a loss might be marked as ineligible:
 * **Solo** - Special case of invalid engagement. No other corp/alliance members were involved in this fight.
 * **Opt out** - This account has decided to opt out of receiving SRP payments.
 * **No longer a member** - Recipient is no longer a member of the corp/alliance.
-* **Obsolete** - Loss was SRPed in a another manner.
+* **Obsolete** - Loss was SRPed in another manner.
 * **Misc** - Loss shouldn't be SRPed for miscellaneous reasons.
 
 The following reasons can only be applied by the system
