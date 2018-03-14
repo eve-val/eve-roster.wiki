@@ -1,5 +1,8 @@
 This is where we document ops info for the roster hosting.
 
+## Manual
+* [[SRP tool|manual-srp]]
+
 ## Development
 * [[Getting started|development-setup]]
 * [[Sqlite to Postgres migration instructions|sqlite-to-postgres-migration]]
