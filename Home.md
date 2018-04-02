@@ -5,9 +5,10 @@ This is where we document ops info for the roster hosting.
 
 ## Development
 * [[Getting started|development-setup]]
-* [[Sqlite to Postgres migration instructions|sqlite-to-postgres-migration]]
+* [[Code style]]
 * [[Typescript overview|typescript-overview]]
 * [[Interacting with the database|tnex-overview]]
+* [[Sqlite to Postgres migration instructions|sqlite-to-postgres-migration]]
 
 ## Ops
 * [[Setting up the app in dokku for the first time|initial-dokku-setup]]
