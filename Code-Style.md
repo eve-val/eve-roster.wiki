@@ -38,7 +38,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     let foo = a+b/3;
     ```
 
-## Typescript additions
+## Typescript-specific
 
 * Type annotations are of the form `symbol: type`.
     ```typescript
@@ -67,6 +67,18 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
         param4: type4,
     ): number | undefined  {
       // ...
+    }
+    ```
+* Do not use default exports. Always name exports, even if there is only one export (in which case the name of the export should match the file name).
+    ```typescript
+    // In file fixTheBalloons.ts
+
+    // Yes
+    export function fixTheBalloons() {
+    }
+    
+    // No
+    export default function fixTheBalloons() {
     }
     ```
 
