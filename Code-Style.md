@@ -12,11 +12,18 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
 * Use single quote, `'`,  or backtick `` ` `` for string literals, not double-quote, `"`.
 * K&R-style brackets:
     ```typescript
+    // Yes
     function foo() {
       // ...
     }
+
+    // No
+    function foo()
+    {
+      // ...
+    }
     ```
-* Two indents when breaking a line. Break lines at highest syntactic level possible.
+* Two indents (i.e. 4 spaces) when breaking a line. Break lines at highest syntactic level possible.
     ```typescript
     const foo =
         reallyLongObjectName.doReallyLongMethod(
@@ -24,11 +31,17 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     ```
 * A single space between control flow keywords (`if`, `when`, `else`) and surrounding brackets or parens:
     ```typescript
+    // Yes
     if (foo) {
       // ...
     } else {
       // ...
     }
+
+    // No
+    if(foo){
+    if ( foo ) {
+    if( foo ){
     ```
 * Spaces on both sides of arithmetic operators
     ```typescript
@@ -128,3 +141,4 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
       console.error(e.message);
     });
     ```
+* When using Promises, always use the native `Promise` type, not a Promise extension like Bluebird.
