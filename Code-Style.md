@@ -82,7 +82,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     }
     ```
 
-## Modifications
+## Misc
 * When using chained promise calls, do not indent chained `.then()` and `.catch()` calls
     ```typescript
     return Promise.resolve()
