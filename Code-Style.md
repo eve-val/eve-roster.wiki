@@ -69,7 +69,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
       // ...
     }
     ```
-* Do not use default exports. Always name exports, even if there is only one export (in which case the name of the export should match the file name).
+* Do not use default exports. Always name exports, even if there is only one export (in which case the name of the export should match the file name). Routes are an exception to this rule.
     ```typescript
     // In file fixTheBalloons.ts
 
