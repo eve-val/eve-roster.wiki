@@ -83,7 +83,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     ```
 
 ## Misc
-* Prefer async/await over chained Promise calls. This is not a hard-and-fast rule, however -- sometimes things are more elegant with a chain.
+* Prefer async/await over chained Promise calls. This is not a hard-and-fast rule; some things are more elegant with a chain.
     ```typescript
     // Preferred
     async function fetchStuff() {
