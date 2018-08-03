@@ -22,7 +22,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
         reallyLongObjectName.doReallyLongMethod(
             param1, param2, param3);
     ```
-* A single space after control flow keywords (`if`, `when`, `else`)
+* A single space between control flow keywords (`if`, `when`, `else`) and surrounding brackets or parens:
     ```typescript
     if (foo) {
       // ...
