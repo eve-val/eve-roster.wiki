@@ -9,7 +9,7 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
 * Indent with spaces, not tabs
 * 2 spaces per indent
 * 80 characters per line
-* Use single quote, `'`,  or backtick for string literals, not double-quote, `"`.
+* Use single quote, `'`,  or backtick `` ` `` for string literals, not double-quote, `"`.
 * K&R-style brackets:
     ```typescript
     function foo() {
