@@ -83,6 +83,41 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     ```
 
 ## Misc
+* Prefer async/await over chained Promise calls. This is not a hard-and-fast rule, however -- sometimes things are more elegant with a chain.
+    ```typescript
+    // Preferred
+    async function fetchStuff() {
+      const firstThing = await getFirstThing();
+      let secondThing: ThingReturnType | null = null;
+      try {
+        secondThing = await getSecondThing();
+      } catch (err) {
+        // Do something with err
+      }
+      return processStuff(firstThing, secondThing);
+    }
+    
+    // Not preferred
+    function fetchStuff() {
+      let firstThing: FirstThing | null = null;
+
+      return Promise.resolve()
+      .then(() => {
+        return getFirstThing();
+      })
+      .then(_firstThing => {
+        firstThing = _firstThing;
+        return getSecondThing();
+      })
+      .catch(err => {
+        // Handle err
+      })
+      .then(secondThing => {
+        return processStuff(firstThing, secondThing);
+      })
+    }
+    ```
+
 * When using chained promise calls, do not indent chained `.then()` and `.catch()` calls
     ```typescript
     return Promise.resolve()
