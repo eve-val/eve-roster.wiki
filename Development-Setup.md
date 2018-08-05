@@ -43,8 +43,46 @@ Follow the [[Postgres installation instructions|postgres-setup]].
 
 1. Load up the site at [[http://localhost:8081]]
 2. Log in with one of your EVE characters. This account will be marked as an administrator.
-3. Navigate to `Admin > Setup`. Ask someone in #roster to send you a copy of their setup. Paste it in and save.
-4. Navigate to `Admin > Tasks`. Run the `syncRoster` task. Check to make sure it completes without error. If so, you're ready to go!
+3. Navigate to `Admin > Setup`. Paste the following:  
+```
+{
+  "siggy": {
+    "username": "your_username",
+    "password": "your_password"
+  },
+  "corporations": [
+    {
+      "id": 98477920,
+      "membership": "full",
+      "titles": {
+        "Demi-dog": "admin",
+        "Junior SOUND FC": "provisional_member",
+        "Official SOUND FC": "full_member",
+        "Staff": "admin"
+      }
+    },
+    {
+      "id": 98240827,
+      "membership": "affiliated",
+      "titles": {}
+    },
+    {
+      "id": 98465171,
+      "membership": "affiliated",
+      "titles": {}
+    },
+    {
+      "id": 98237970,
+      "membership": "affiliated",
+      "titles": {}
+    }
+  ]
+}
+```
+4. Note that unless you own a character that is a Director of a corporation, roster sync will fail for that corporation. This may not matter, depending on what you're working on. If you need to test roster sync, hit up staff to make you a Director of Never Bend the Deadline (98237970).
+6. If you want to work on the SRP system, enable "Track SRP" and select a sane date to start from (past couple months should be fine).
+7. Navigate to `Admin > Tasks`. Run `Update SDE`.
+8. If you have Director privs on any corporation, consider running `Sync roster` and `Sync combat activity`. If you're working with SRP, run `Sync corp killmails`. These tasks will run automatically eventually, but many of them are on a 24-hour schedule.
 
 ## 6. Write code!
 
