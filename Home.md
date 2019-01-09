@@ -5,6 +5,7 @@ This is where we document ops info for the roster hosting.
 
 ## Development
 * [[Getting started|development-setup]]
+* [[How to write a new feature]]
 * [[Code style]]
 * [[Typescript overview|typescript-overview]]
 * [[Interacting with the database|tnex-overview]]
