@@ -2,7 +2,7 @@ Adding a feature usually involves some or all of the following:
 
 * **Create/modify database tables**. We use Postgres. It sits behind a [[light abstraction layer|tnex overview]] that makes most database queries typesafe-ish.
 * **Create a task**. Tasks are chunks of code that do a thing and then finish. These can be run manually from the admin dashboard or scheduled to run periodically. They usually sync data from ESI or another source, such as roster membership stats or recent killmails.
-* **Add new HTTP endpoint(s)**. These are served by the webserver and typically return JSON. For example, `https://<hostname>/api/character/:characterId/skills` will return a JSON blob of a character's skills.
+* **Add new HTTP endpoint(s)**. These are served by the webserver and typically return JSON. For example, `https://<hostname>/api/character/<characterId>/skills` will return a JSON blob of a character's skills.
 * **Add new UI**. The roster is a single page web app (SPWA), powered by the [Vue framework](https://vuejs.org/).
 
 ## Create/modify database tables
