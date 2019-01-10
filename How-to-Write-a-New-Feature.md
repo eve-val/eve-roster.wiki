@@ -11,7 +11,7 @@ Adding a feature usually involves some or all of the following:
 
 First, modify `src/db/tables.ts` to reflect the changes you want to make. This won't actually affect the DB; it just tells Typescript what the shape of the tables are.
 
-Each class represents a table and each member of that class represents a column. The name of each member should begin with a _table prefix_. For example, the CharacterLocation table prefixes all of its members with `charloc_`. The prefix can be anything as long as it is unique to that table.
+Each class represents a table and each member of that class represents a column. The name of each member should begin with the same _table prefix_. For example, the CharacterLocation table prefixes all of its members with `charloc_`. The prefix can be anything as long as it is unique to that table.
 
 Note that the prefix should _not_ appear in your migration file (see below). Prefixes don't exist in the DB proper, only in Typescript land. See [[the Tnex page|tnex overview]] for more info.
 
