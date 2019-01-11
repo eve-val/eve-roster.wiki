@@ -5,7 +5,7 @@ Typescript is, essentially, Javascript plus type annotations. These types are ch
 In addition to adding static type checking, Typescript uses a different syntax for modules, extends the syntax for declaring classes, and adds a few other minor tweaks.
 
 ## Type annotations
-Type annotations tell the compiler what the type of your variables are. They look like this:
+Type annotations tell the compiler the types of your variables. They look like this:
 
 ```typescript
 let activeJob: Job = new Job();
