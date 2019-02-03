@@ -9,6 +9,10 @@ Follow these instructions if you want to start developing the roster.
 `$ cd <project root>`  
 `$ npm install`
 
+### Windows-specific
+
+If you are on windows, make sure to install the windows build tools for npm either as prompted by the installer or with `npm install --global windows-build-tools` from an administrator shell terminal.
+
 ## 2. Install Postgres
 
 Follow the [[Postgres installation instructions|postgres-setup]].
