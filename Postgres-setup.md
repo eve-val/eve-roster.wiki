@@ -2,7 +2,7 @@
 
 ### Linux
 
-Install via your package manager (e.g. `apt-get install postgres`). Many distros come with postgres already installed. Ensure your version of postgres is at least postgres 9.5.
+Install via your package manager (e.g. `sudo apt-get install postgresql`). Many distros come with postgres already installed. Ensure your version of postgres is at least postgres 9.5.
 
 ### Mac
 
