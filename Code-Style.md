@@ -47,8 +47,26 @@ In general, we use the [Google Javascript Style Guide](https://google.github.io/
     ```typescript
     // Yes
     let foo = a + b / 3;
+    
     // No
     let foo = a+b/3;
+    ```
+* Do not wrap parameter or argument lists:
+    ```typescript
+    // Yes
+    longFunctionCall(
+            longVariableName1,
+            longVariableName2,
+            longVariableName3,
+            longVariableName4);
+    
+    // Yes (but prefer above)
+    longFunctionCallNameWithShortArgs(
+            foo, bar, baz);
+    
+    // No
+    longFunctionCall(longVariableName1, longVariableName2,
+            longVariableName3, longVariableName4);
     ```
 
 ## Typescript-specific
