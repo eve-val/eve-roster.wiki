@@ -2,7 +2,7 @@ Follow these instructions if you want to start developing the roster.
 
 ## 1. Install dependencies and toolchain
 
-1. Install the "current" version of [Node.js](https://nodejs.org/en/).
+1. Install the "current" version of [Node.js](https://nodejs.org/en/) and [Yarn classic](https://classic.yarnpkg.com/en/docs/install).
 2. Install [node-foreman](https://github.com/strongloop/node-foreman):  
 `yarn global add foreman`
 3. Install NPM packages:  
