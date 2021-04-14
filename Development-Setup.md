@@ -4,14 +4,14 @@ Follow these instructions if you want to start developing the roster.
 
 1. Install the "current" version of [Node.js](https://nodejs.org/en/).
 2. Install [node-foreman](https://github.com/strongloop/node-foreman):  
-`npm install -g foreman`
+`yarn global add foreman`
 3. Install NPM packages:  
 `$ cd <project root>`  
-`$ npm install`
+`$ yarn install`
 
 ### Windows-specific
 
-If you are on windows, make sure to install the windows build tools for npm either as prompted by the installer or with `npm install --global windows-build-tools` from an administrator shell terminal.
+If you are on windows, make sure to install the windows build tools for yarn either as prompted by the installer or with `yarn global add windows-build-tools` from an administrator shell terminal.
 
 ## 2. Install Postgres
 
@@ -39,9 +39,9 @@ Follow the [[Postgres installation instructions|postgres-setup]].
 ## 4. Compile & initialize the server
 
 1. In a _separate terminal_, compile the server:  
-`$ npm run watch-server`
+`$ yarn run watch-server`
 2. Back in your original terminal, initialize the database tables:  
-`$ nf run npm run updatedb`
+`$ nf run yarn run updatedb`
 3. Start the server:  
 `$ nf start`
 
