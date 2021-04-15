@@ -5,17 +5,17 @@ do this:
 
 ```bash
 # Recompiles when code changes; recommended for development
-$ npm run watch-server
+$ yarn run watch-server
 
 # One-off build
-$ npm run build-server
+$ yarn run build-server
 
 # Build both server and front-end. Used in production.
-$ npm run build
+$ yarn run build
 ```
 
 If you're doing development, it's recommended that you use the
-`npm run watch-server` option.
+`yarn run watch-server` option.
 
 Whenever you change code on the _backend_, you'll need to kill the server and
 run `nf start` again. This is not necessary when you make _frontend_ code
@@ -45,12 +45,12 @@ Tests live in `/test/` and are executed using the
 
 Run all tests:
 ```
-$ npm test
+$ yarn test
 ```
 
 Run a specific test:
 ```
-$ npm test -- test/path/to/my.test.js
+$ yarn test -- test/path/to/my.test.js
 ```
 
 There are a bunch of other
@@ -85,7 +85,7 @@ You must also add the git remote for the Dokku instance you want to deploy to,
 e.g. `git remote add staging dokku@pepperoni.of-sound-mind.com:roster-staging`
 
 Make sure your local repository has what you want to push, e.g. no local changes
-and up to date with `7sempra/master`.
+and up to date with `eve-val/master`.
 
 If you have added code that uses new environment variables, make sure those are
 set before deploying.  Use `dokku config <app>` and
@@ -94,3 +94,7 @@ set before deploying.  Use `dokku config <app>` and
 Push your changes to the Dokku remote: `git push staging master`
 
 Wait for the dokku output to complete, then check the app at the production URL.
+
+## Observability
+
+Contact June/Liz for access to the Honeycomb team that telemetry is sent to.
