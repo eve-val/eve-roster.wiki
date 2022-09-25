@@ -92,4 +92,6 @@ Follow the [[Postgres installation instructions|postgres-setup]].
 
 ## 6. Write code!
 
+It's strongly recommended that you [[configure and use VS Code|vscode-setup]] when developing.
+
 More helpful information in the [[workflow tips|development-workflow]].
