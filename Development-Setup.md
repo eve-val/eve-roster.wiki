@@ -26,12 +26,11 @@ Follow the [[Postgres installation instructions|postgres-setup]].
    `postgres://<username>@localhost:<port>/eve_roster`. `<port>` is probably
    5432. `<username>` is probably your local username on the system.
 ### Linux
-4. Commend out the `DATABASE_URL` line.
+4. Comment out the `DATABASE_URL` line.
 5. Add `DATABASE_HOST=localhost`
 6. Add `DATABASE_USER=postgres`
 7. Add `DATABASE_NAME=eve_roster`
 8. Add `DATABASE_PASS="secret"` (where the password is what you configured when setting up Postgres).
-9. Uncomment the `DB_FILE_NAME` line.
 
 ## 4. Compile & initialize the server
 
