@@ -18,9 +18,10 @@ Follow the [[Postgres installation instructions|postgres-setup]].
 ## 3. Set up your environment variables
 
 1. Make a copy of `env.sample` and rename it to `.env`
-2. Set `SSO_CLIENT_ID=c8567d939b65494d9a9f0caa97789c39`
-3. Set `SSO_SECRET_KEY=JaEeWZxu7T75tCWs3TdIpIe7GfkdO7DRUB6wfS49`
-4. Make sure `PORT=8081` is set, as this port is part of the callback url in the ESI Application description
+2. Set `NODE_ENV=development`
+3. Set `SSO_CLIENT_ID=c8567d939b65494d9a9f0caa97789c39`
+4. Set `SSO_SECRET_KEY=JaEeWZxu7T75tCWs3TdIpIe7GfkdO7DRUB6wfS49`
+5. Make sure `PORT=8081` is set, as this port is part of the callback url in the ESI Application description
 
 ### Non-Linux
 4. Modify `DATABASE_URL` to be of the form
